@@ -1,0 +1,23 @@
+services:
+  gateway:
+    build: ./backend
+    environment:
+      GC_PROJECT_KEY: ${GC_PROJECT_KEY:?Add GC_PROJECT_KEY to .env}
+    ports:
+      - "127.0.0.1:8040:80"
+  app:
+    build: .
+    depends_on: [gateway]
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Add GEMINI_API_KEY to .env}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      MCP_URL: http://gateway/mcp
+    ports:
+      - "127.0.0.1:4311:4311"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4311/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      start_period: 90s
+      start_interval: 4s
+      timeout: 15s
+      retries: 3
