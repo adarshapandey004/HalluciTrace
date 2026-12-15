@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HalluciTrace • Claim audit</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3"><circle cx="14" cy="14" r="11"/><path d="m22 22 8 8M7 14h4l3-6 3 12 2-6h3"/></svg>HalluciTrace</strong><button id="status">Connecting…</button></nav></header>
+<main><div class="eyebrow">PS11 &nbsp; / &nbsp; BUILD WITH GRAFTCODE</div>
+<h1>Check the claim.<br><em>See the evidence.</em></h1>
+<div class="grid"><section><div class="line"><h2>Claims</h2><button id="example">Load example</button></div>
+<p>One claim per line, up to six.</p><textarea id="claims" aria-label="Claims" rows="7" placeholder="Paste statements or equations here"></textarea>
+<label for="source">Check against</label><select id="source"><option>Hackathon guide · selected excerpts</option><option>My own reference text</option></select>
+<textarea id="doc" aria-label="Reference" hidden maxlength="8000" rows="6" placeholder="Paste up to 8,000 characters. Use one fact per line."></textarea>
+<button id="run">Run audit &nbsp; →</button><p id="notice"></p><p role="alert" id="error"></p></section>
+<article><div class="line"><h2 id="heading">Evidence report</h2><button id="export" disabled>↓ Export JSON</button></div>
+<div id="results" aria-live="polite"></div></article></div>
+<footer>HalluciTrace &nbsp; / &nbsp; Evidence review &nbsp; · &nbsp; Check the cited text before relying on a verdict.</footer></main></body></html>
